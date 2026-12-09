@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17070c">
+  <title>Un pedacito de mí para tuuuu❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Quicksand:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --fondo: #10070b;
+      --fondo-2: #1b0a11;
+      --vino: #4b1425;
+      --vino-claro: #76243b;
+      --rojo: #a83b50;
+      --rosa: #e7aeb8;
+      --crema: #fff5ed;
+      --dorado: #d8b47b;
+      --papel: #fff8f0;
+      --tinta: #38202a;
+      --sombra: rgba(0,0,0,.42);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--crema);
+      background:
+        radial-gradient(ellipse at 50% -15%, rgba(112,32,57,.38), transparent 55%),
+        radial-gradient(ellipse at 100% 100%, rgba(75,20,37,.22), transparent 45%),
+        var(--fondo);
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    #particulas {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 0; opacity: .65;
+    }
+
+    .bienvenida {
+      position: fixed; inset: 0; z-index: 20;
+      display: grid; place-items: center; padding: 22px;
+      background: rgba(12,4,8,.96);
+      transition: opacity .65s ease, visibility .65s ease;
+    }
+    .bienvenida.oculta { opacity: 0; visibility: hidden; pointer-events: none; }
+    .intro {
+      width: min(100%, 470px); padding: 42px 30px 36px;
+      text-align: center; position: relative; overflow: hidden;
+      border: 1px solid rgba(216,180,123,.42); border-radius: 22px;
+      background: linear-gradient(145deg, #2b101a, #16080e 75%);
+      box-shadow: 0 22px 70px rgba(0,0,0,.48), 0 0 38px rgba(168,59,80,.12);
+    }
+    .intro::before {
+      content: ""; position: absolute; inset: 9px;
+      border: 1px solid rgba(216,180,123,.13); border-radius: 15px;
+      pointer-events: none;
+    }
+    .intro-icon { font-size: 2.7rem; margin-bottom: 14px; animation: latido 2s ease-in-out infinite; }
+    .intro h1, header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600; letter-spacing: .04em;
+    }
+    .intro h1 { color: var(--dorado); font-size: clamp(2rem, 7vw, 2.65rem); margin-bottom: 12px; }
+    .intro p { color: #e8cbd0; line-height: 1.8; font-size: .98rem; margin: 0 auto 24px; max-width: 340px; }
+    .intro small { display: block; color: #c895a1; margin-top: 17px; font-size: .78rem; }
+    .btn-principal {
+      border: 1px solid rgba(255,255,255,.15); border-radius: 999px;
+      padding: 12px 25px; color: #fff8f0; cursor: pointer;
+      font: 700 .95rem 'Quicksand', sans-serif;
+      background: linear-gradient(135deg, #8d2c43, #bd5265);
+      box-shadow: 0 8px 22px rgba(168,59,80,.25);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-principal:hover { transform: translateY(-2px); box-shadow: 0 11px 28px rgba(168,59,80,.35); }
+
+    .pagina { position: relative; z-index: 1; width: min(100% - 34px, 1050px); margin: auto; padding: 58px 0 70px; }
+    header { text-align: center; margin-bottom: 38px; }
+    .sobrelinea {
+      color: var(--rosa); text-transform: uppercase; letter-spacing: .24em;
+      font-size: .68rem; font-weight: 700; margin-bottom: 10px;
+    }
+    header h1 { color: var(--dorado); font-size: clamp(2.35rem, 7vw, 3.55rem); line-height: 1.05; margin-bottom: 13px; }
+    header p { max-width: 560px; margin: auto; color: #e2c4cb; line-height: 1.8; font-size: .96rem; }
+    .contador {
+      display: inline-flex; align-items: center; gap: 9px; margin-top: 21px;
+      padding: 9px 17px; border-radius: 999px;
+      color: var(--dorado); border: 1px solid rgba(216,180,123,.3);
+      background: rgba(75,20,37,.35); font-size: .82rem; font-weight: 600;
+    }
+    .progreso { width: 110px; height: 4px; border-radius: 99px; background: rgba(255,255,255,.13); overflow: hidden; }
+    .progreso span { display: block; width: 0; height: 100%; background: var(--dorado); transition: width .35s; }
+
+    .nota { text-align: center; color: #bd929c; font-size: .8rem; margin: 0 0 24px; }
+    .grid-cartas { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 19px; }
+
+    .sobre {
+      min-height: 190px; position: relative; overflow: hidden; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 10px; padding: 29px 18px 20px; text-align: center;
+      color: var(--crema); border: 1px solid rgba(216,180,123,.28); border-radius: 15px;
+      background: linear-gradient(155deg, #501729, #260d17 78%);
+      box-shadow: 0 12px 25px var(--sombra);
+      transition: transform .28s ease, border-color .28s, box-shadow .28s;
+      isolation: isolate;
+    }
+    .sobre::before {
+      content: ""; position: absolute; inset: 0 0 auto; height: 58px; z-index: -1;
+      background: linear-gradient(145deg, rgba(255,255,255,.07), transparent 70%);
+      clip-path: polygon(0 0,100% 0,50% 100%);
+    }
+    .sobre::after {
+      content: ""; position: absolute; inset: 8px; border: 1px solid rgba(255,255,255,.055);
+      border-radius: 10px; pointer-events: none;
+    }
+    .sobre:hover, .sobre:focus-visible {
+      transform: translateY(-5px); border-color: rgba(216,180,123,.75);
+      box-shadow: 0 17px 32px rgba(0,0,0,.48), 0 0 22px rgba(168,59,80,.16);
+      outline: none;
+    }
+    .sobre.leida { background: linear-gradient(155deg, #3b1723, #211018 78%); border-color: rgba(216,180,123,.43); }
+    .lacre {
+      width: 43px; height: 43px; display: grid; place-items: center; border-radius: 50%;
+      color: #fff0e8; font-size: 1.05rem;
+      background: radial-gradient(circle at 32% 28%, #d77a83, #8c263e 70%);
+      border: 1px solid rgba(255,220,200,.3);
+      box-shadow: 0 4px 10px rgba(0,0,0,.35), inset 0 1px 4px rgba(255,255,255,.24);
+    }
+    .sobre.leida .lacre { color: #32121d; background: radial-gradient(circle at 30% 25%, #f1d6a9, #b78a50); }
+    .numero { color: var(--dorado); font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; margin-bottom: 5px; }
+    .titulo-sobre { font-size: .98rem; line-height: 1.45; font-weight: 700; }
+    .estado { color: #d6aeb6; font-size: .72rem; margin-top: 2px; }
+
+    .modal {
+      position: fixed; inset: 0; z-index: 30; display: none;
+      align-items: center; justify-content: center; padding: 18px;
+      background: rgba(7,2,5,.86); backdrop-filter: blur(8px);
+    }
+    .modal.activo { display: flex; }
+    .papel {
+      position: relative; width: min(100%, 610px); max-height: 88vh; overflow-y: auto;
+      padding: 39px clamp(23px, 6vw, 43px) 30px;
+      color: var(--tinta); border-radius: 5px 18px 18px 5px;
+      background:
+        linear-gradient(90deg, rgba(133,83,69,.09), transparent 18px),
+        repeating-linear-gradient(to bottom, transparent 0, transparent 31px, rgba(131,84,78,.055) 32px),
+        var(--papel);
+      box-shadow: 0 25px 85px rgba(0,0,0,.55);
+      animation: aparecer .35s cubic-bezier(.2,.8,.2,1);
+    }
+    .papel::before { content: ""; position: absolute; left: 13px; top: 0; bottom: 0; width: 1px; background: rgba(160,94,86,.15); }
+    @keyframes aparecer { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: none; } }
+    .cerrar {
+      position: sticky; float: right; top: 0; margin: -19px -18px 8px 12px;
+      width: 34px; height: 34px; border: 0; border-radius: 50%;
+      color: #6b3440; background: #f0dce0; cursor: pointer; font-size: 1.35rem;
+    }
+    .modal-etiqueta { color: #9b6570; text-transform: uppercase; letter-spacing: .19em; font-size: .65rem; font-weight: 700; margin-bottom: 9px; }
+    .modal-titulo {
+      clear: none; color: #70283a; font: 600 clamp(1.65rem, 5vw, 2.1rem)/1.1 'Cormorant Garamond', serif;
+      padding: 0 25px 13px 0; margin-bottom: 18px; border-bottom: 1px solid rgba(112,40,58,.22);
+    }
+    .modal-texto { white-space: pre-line; font: 1.13rem/1.85 'Patrick Hand', cursive; color: #442a32; }
+    .cupon {
+      margin-top: 22px; padding: 13px 15px; text-align: center; color: #783044;
+      border: 1px dashed #b66a79; border-radius: 10px; background: rgba(242,218,218,.45);
+      font-size: .82rem; line-height: 1.6; font-weight: 700;
+    }
+    .firma { margin-top: 25px; text-align: right; color: #87394e; font: 1.45rem 'Patrick Hand', cursive; }
+    .corazon {
+      position: fixed; z-index: 40; pointer-events: none; font-size: 1.2rem;
+      animation: subir 2s ease-out forwards;
+    }
+    @keyframes subir { to { transform: translateY(-180px) rotate(18deg) scale(1.4); opacity: 0; } }
+    .pie { text-align: center; color: #9f7882; font-size: .75rem; margin-top: 37px; line-height: 1.8; }
+
+    @media (max-width: 560px) {
+      .pagina { padding-top: 43px; }
+      .grid-cartas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .sobre { min-height: 168px; padding: 23px 11px 17px; }
+      .titulo-sobre { font-size: .86rem; }
+      .lacre { width: 38px; height: 38px; }
+      .papel { max-height: 90vh; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particulas" aria-hidden="true"></canvas>
+
+  <section class="bienvenida" id="bienvenida" aria-label="Bienvenida">
+    <div class="intro">
+      <div class="intro-icon" aria-hidden="true">💌</div>
+      <p class="sobrelinea">Un regalo para tuuuuuuuu</p>
+      <h1>Hola mi bebeee</h1>
+      <p>Preparé algo para tuuu. Son 14 cartitas, cada una pensada para acompañarte en un momento diferente.</p>
+      <button class="btn-principal" id="entrar">Quiero verlas ❤️</button>
+      <small>Y no hagas trampa, que cada una tiene su momento mi bebe, ten paciencia mi papita.</small>
+    </div>
+  </section>
+
+  <main class="pagina">
+    <header>
+      <div class="sobrelinea">Con todo mi cariño, para tuu</div>
+      <h1>14 pedacitos de mí</h1>
+      <p>Para esos días en los que necesites leerme, sentirme un poquito más cerca o simplemente recordar cuánto te amo.</p>
+      <div class="contador" aria-live="polite">
+        <span id="contador">0 de 14 abiertas</span>
+        <span class="progreso" aria-hidden="true"><span id="barra"></span></span>
+      </div>
+    </header>
+
+    <p class="nota">Elegí la carta que necesites. Algunas palabras te están esperando adentro. ✨</p>
+    <section class="grid-cartas" id="cartas" aria-label="Cartas para abrir"></section>
+    <p class="pie">Hechas pensando en tu, en tus días y en todo lo que todavía nos queda por vivir.<br>Te amo, Guille. ❤️</p>
+  </main>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <article class="papel">
+      <button class="cerrar" id="cerrar" aria-label="Cerrar carta">&times;</button>
+      <div class="modal-etiqueta" id="modal-numero"></div>
+      <h2 class="modal-titulo" id="modal-titulo"></h2>
+      <div class="modal-texto" id="modal-texto"></div>
+      <div class="cupon" id="modal-cupon" hidden></div>
+      <div class="firma">Con todo mi amor,<br>tu novia ❤️</div>
+    </article>
+  </div>
+
+  <script>
+    // Podés cambiar los textos, títulos y cupones desde esta lista.
+    const cartas = [
+      {
+        titulo: "Ábrela ahora 💌",
+        contenido: `Mi amor:
+
+Decidí hacerte estas cartas porque, aunque quisiera, sé que no siempre voy a poder estar físicamente a tu lado. Quiero encontrar una manera de acompañarte incluso cuando no podamos vernos, abrazarnos o simplemente estar juntos.
+
+Preparé estas cartitas pensando en vos, en tus días, en tus sentimientos y en todas esas cosas que a veces quizás no sabés cómo expresar. Cada una tiene un momento especial, así que quiero que respetes cuándo abrirlas. No hagas trampa, por favor, que te conozcooo eres anciosooo.
+
+Quiero que entiendas algo: no importa cuál sea el motivo por el que abras una de estas cartas, siempre vas a encontrar a alguien que te ama muchísimo, que cree en vos y que está profundamente orgullosa de la persona que sos.
+
+No tenés que estar bien todo el tiempo para contar conmigo. También quiero acompañarte cuando estés cansado, cuando tengas miedo o cuando simplemente necesites que alguien te escuche.
+
+Ojalá cada vez que abras una puedas sentir, aunque sea un poquito, todo el cariño con el que las hice.
+
+Te amo muchísimo mi vida.`
+      },
+      {
+        titulo: "Cuando te sientas inseguro ",
+        contenido: `Mi amor, no sé qué habrá pasado para que hoy estés dudando de vos mismo, pero quisiera que por un momento pudieras verte con mis ojos.
+
+Quisiera que pudieras reconocer todas esas cosas que quizás vos pasás por alto, pero que yo admiro muchísimo: tu manera de ser, tu inteligencia, tus capacidades, tu forma de pensar y hasta esas pequeñas cosas que probablemente ni imaginás que me encantan de vos.
+
+No tenés que ser el mejor en todo ni demostrarle nada a nadie. Equivocarte no te hace menos capaz, y no conseguir algo a la primera no significa que no puedas lograrlo.
+
+Quiero que te tengas paciencia. Estás aprendiendo, creciendo y descubriendo muchas cosas. No tenés por qué tener todas las respuestas ahora mismo.
+
+Yo veo muchísimo potencial en tuuu, Guille, mi bebe hermoso, Veo a alguien con capacidades, sueños y un montón de cosas lindas por delante. Estoy orgullosa de vos, incluso de esos esfuerzos que quizás nadie más nota.
+
+No necesitás ser perfecto para que yo te quiera. Te quiero a vos, con tus virtudes, tus defectos y tus días complicados.
+
+Confía un poquito más en vos, mi amor. Yo sé que podés lograr muchísimas cosas, pero espero que algún día vos también puedas verlo.`
+      },
+      {
+        titulo: "Cuando quieras llorar ",
+        contenido: `Mi vida, si llegaste hasta esta carta, primero quiero decirte que está bien.
+
+Está bien si hoy no podés más, si algo te dolió, si acumulaste demasiadas cosas o si simplemente necesitás llorar y ni siquiera sabés explicar por qué.
+
+No tenés que guardarte todo, amor. No tenés que hacerte el fuerte conmigo ni sentir que tenés que esconder lo que te pasa. No voy a quererte menos por verte triste o por saber que hay cosas que te cuestan.
+
+Ojalá pudiera estar ahí para abrazarte y dejarte apoyar la cabeza en mí todo el tiempo que necesites. No necesariamente para buscar soluciones, sino simplemente para acompañarte.
+
+Si querés hablar, te voy a escuchar. Si necesitás silencio, podemos compartirlo. Si no sabés cómo explicar lo que sentís, no pasa nada.
+
+No sos una carga por necesitar cariño, atención o compañía. También merecés que te cuiden, que te escuchen y que se preocupen por vos.
+
+Estoy muy orgullosa de vos, incluso en los momentos en los que sentís que no estás pudiendo con nada.
+
+Te amo, mi amor. Ojalá pudiera darte ese abrazo ahora.`
+      },
+      {
+        titulo: "Cuando necesites un consejo ",
+        contenido: `Bueno, mi amor, no sé qué situación estarás atravesando ni qué decisión tendrás que tomar, pero hay algunas cosas que quiero recordarte.
+
+Primero, confía en vos. Sos una persona muy inteligente y tenés la capacidad de pensar, analizar y encontrar tus propios caminos. No permitas que el miedo a equivocarte te impida tomar decisiones.
+
+Pensá las cosas las veces que necesites, escuchá diferentes opiniones y tomate tu tiempo. No tenés que apresurarte para satisfacer las expectativas de nadie.
+
+También está bien pedir ayuda. No tenés que saber resolver absolutamente todo por tu cuenta. A veces hablar con alguien puede ayudarnos a ver las cosas de otra manera.
+
+Y si te equivocás, tampoco se termina el mundo. Todos cometemos errores y todos necesitamos oportunidades para volver a intentarlo.
+
+No quiero decidir por vos. Quiero que puedas confiar en tu criterio y sentirte seguro de tus decisiones.
+
+Si necesitás hablar, acá estoy. Voy a escucharte y darte mi opinión con sinceridad.
+
+Confío muchísimo en vos, Guille.`
+      },
+      {
+        titulo: "Cuando estés feliz ",
+        contenido: `¡Mi bebeeee está feliz!
+
+No sabés lo mucho que me alegra imaginarte leyendo esta carta con una sonrisa. No sé qué habrá pasado, qué noticia recibiste o qué cosa tan linda te habrá alegrado el día, pero espero que sea algo que disfrutes muchísimo.
+
+Me encanta verte contento, cuando hacés bromas, cuando me contás emocionado alguna cosa o cuando simplemente te noto de buen humor.
+
+Quiero que disfrutes de estos momentos sin pensar demasiado en lo que puede salir mal después. También merecés celebrar tus logros, por más pequeños que parezcan.
+
+Ojalá pudiera estar ahí para compartir esta felicidad con vos, escucharte contarme todo y llenarte de besos. Me encantaría ser una de las primeras personas con las que quieras compartir tus buenas noticias.
+
+Quiero estar en tus días difíciles, sí, pero también en tus alegrías, tus logros y tus sueños cumplidos.
+
+Estoy muy orgullosa de tuuuuu. Disfrutá mucho, mi amor. Te merecés muchísimas razones para sonreír.
+
+Te amo con todo mi corazón. ❤️`
+      },
+      {
+        titulo: "Cuando estés triste ",
+        contenido: `Ay, mi amor. Me gustaría tanto poder saber qué te está pasando ahora mismo y estar ahí para acompañarte.
+
+No sé si fue algo que sucedió hoy, si estás pensando demasiado o si simplemente estás atravesando uno de esos momentos en los que nada parece estar del todo bien.
+
+No tenés que fingir una sonrisa para tranquilizar a los demás ni esconder lo que sentís. Tus sentimientos también importan, Guille, y quiero que te sientas escuchado.
+
+Admiro muchísimo tu manera de seguir adelante, pero también quiero que recuerdes que no tenés que poder con todo siempre.
+
+Si necesitás contarme qué pasó, hacelo. No importa si es algo que para otros parece pequeño, si ya lo hablamos antes o si no sabés cómo explicarlo. Quiero escucharte porque me importás vos y lo que te pasa.
+
+Te amo en tus días felices y también en los que no encontrás motivos para sonreír.
+
+Date tiempo, mi vida. No estás solo.`
+      },
+      {
+        titulo: "Cuando estés aburrido ",
+        contenido: `¿QUÉ HACÉS ABURRIDO, MI AMOR?
+
+Espero que estés leyendo esto porque no tenés absolutamente nada que hacer y no porque estés pasando un mal momento.
+
+Me encantaría estar ahí para molestarte un poquito, hacerte cosquillas, abrazarte, darte besitos o simplemente acostarme al lado tuyo mientras hacemos cualquier cosa.
+
+Aunque, siendo sincera, probablemente terminaría molestándote más de lo que te gustaría. Ya sabés cómo soy.
+
+A veces pienso en lo lindo que sería poder compartir hasta los momentos más insignificantes con vos. No solamente las salidas o las fechas especiales, sino también esos ratitos en los que no pasa absolutamente nada.
+
+Para mí estar con vos no necesita de grandes planes. Me alcanza con tu compañía, con escucharte hablar de cualquier cosa, reírnos de alguna tontería o simplemente disfrutar de estar juntos.
+
+Cuando nos veamos, espero que tengamos tiempo para hacer todas esas cosas que ahora no podemos.
+
+Te amo, mi vida. Ahora andá a hacer algo, que no quiero que te quedes todo el día mirando el techo JAJAJA.`
+      },
+      {
+        titulo: "Cuando olvides quién sos ",
+        contenido: `Guille, quiero que leas esta carta con mucha atención porque hay algo que necesito recordarte.
+
+Sos mucho más que tus errores, tus problemas, tus preocupaciones y esos días en los que sentís que nada te sale bien.
+
+No quiero que permitas que las dificultades que estás atravesando te hagan olvidar todas las cosas que te hacen ser vos.
+
+Tenés sueños, capacidades, cualidades y un futuro lleno de posibilidades. Tenés muchísimo por aprender, por conocer y por vivir.
+
+Estoy orgullosa de la persona que sos, no solamente de lo que conseguís o de lo que podés ofrecerme.
+
+No te compares con nadie. No midas tu valor por lo que otros tienen, por lo que otros consiguieron o por lo que esperan de vos.
+
+Tu camino es tuyo y no tenés que recorrerlo al ritmo de nadie más.
+
+Si alguna vez te olvidás de todo esto, volvé a esta carta y recordá que hay alguien que ve muchísimas cosas lindas en vos.
+
+Te amo por quien sos, mi amor. Nunca dejes de creer en vos mismo.`
+      },
+      {
+        titulo: "Cuando te sientas solo ",
+        contenido: `Mi amor, quisiera poder estar ahí ahora mismo para que no tengas que sentirte así.
+
+Aunque en algunos momentos parezca que nadie entiende lo que te pasa, no significa que tengas que atravesarlo todo en soledad.
+
+Me tenés a mí y también hay personas que te quieren y desean verte bien. A veces cuesta acercarse, hablar o dejar que alguien nos acompañe, especialmente cuando venimos acumulando decepciones o preocupaciones.
+
+Pero no te cierres al cariño, Guille. No tenés que demostrar que podés con todo alejándote de quienes te quieren.
+
+Conmigo podés ser vos mismo. No tenés que preparar una conversación, buscar un tema interesante ni fingir que estás de buen humor para hablarme.
+
+Podés llamarme para contarme cualquier tontería, para hablar de tu día o simplemente porque necesitás compañía.
+
+Quiero acompañarte, escucharte y compartir mi vida con vos.
+
+Te amo muchísimo, mi vida. Ojalá esta carta te haga sentir un poquito más acompañado.`
+      },
+      {
+        titulo: "Cuando yo esté molesta",
+        contenido: `Bueno, amor, si estás leyendo esto, probablemente pasó algo entre nosotros. Primero quiero que sepas que no me gusta que estemos mal, y mucho menos cuando se trata de nosotros dos.
+
+Ya me conocés, sabés que puedo ser bastante enojona y que hay situaciones que pueden afectarme más de lo que imaginás. Pero estar molesta con vos no significa que haya dejado de amarte.
+
+Si pasó algo que nos lastimó, quiero que podamos sentarnos a conversar, escucharnos y entender qué sintió cada uno. No quiero que ninguno tenga que adivinar lo que le pasa al otro.
+
+No quiero que nos ignoremos, que nos lastimemos con palabras o que terminemos convirtiendo un problema en algo mucho más grande por no saber hablarlo.
+
+Yo también voy a intentar escucharte, reconocer cuando me equivoco y entender tu parte. No quiero que siempre seas vos quien tenga que acercarse ni que sientas que tus sentimientos importan menos.
+
+Quiero que aprendamos a resolver nuestras diferencias juntos, porque nuestra relación merece cuidado, paciencia y respeto.
+
+Te amo incluso cuando no estamos de acuerdo, mi amor.`
+      },
+      {
+        titulo: "Cuando tengas un mal día ",
+        contenido: `Mi vida, tranquilo. No todos los días van a salir como esperamos.
+
+A veces nos levantamos con ganas de hacer muchísimas cosas y terminamos teniendo un día horrible. Otras veces simplemente se acumulan pequeños problemas hasta que sentimos que no podemos soportar ni uno más.
+
+Quizás hoy algo te salió mal, discutiste con alguien, tuviste problemas en el colegio, te frustraste con alguna cosa o simplemente nada salió como querías.
+
+Quiero que recuerdes que un mal día no significa que estés haciendo las cosas mal con tu vida.
+
+No necesitás solucionar todo antes de dormir. Podés descansar, tomarte un tiempo para vos y volver a intentarlo mañana.
+
+No tenés que guardarte las cosas hasta que se vuelvan demasiado pesadas. Si necesitás hablar, acá estoy.
+
+Mañana será otra oportunidad, mi amor. Y si mañana tampoco sale todo bien, habrá otra después.
+
+No te rindas con vos mismo por un día difícil.
+
+Estoy orgullosa de vos. Te amo muchísimo.`
+      },
+      {
+        titulo: "Cuando me extrañes ",
+        contenido: `¿Me extrañás, mi amor? Porque yo a vos también.
+
+No importa si hablamos hace unos minutos, si nos vimos hace unas horas o si acabamos de despedirnos. Siempre hay una parte de mí que quisiera tenerte un ratito más cerca.
+
+A veces pienso en lo lindo que sería poder compartir mucho más tiempo juntos. Poder abrazarte cuando se me antoje o simplemente tenerte al lado sin tener que preocuparnos por cuándo será la próxima vez que nos veamos.
+
+Mientras tanto, me gusta pensar que cada momento que compartimos se convierte en otro recuerdo bonito que podemos guardar.
+
+Espero que cuando leas esto puedas recordar alguno de nuestros momentos, nuestras bromas, nuestras conversaciones y todas esas pequeñas cosas que solamente nosotros entendemos.
+
+Todavía nos quedan muchísimos abrazos por darnos, besos por compartir y momentos por vivir.
+
+Te amo, mi amor. Ya quiero volver a verte.`
+      },
+      {
+        titulo: "Cuando todo te supere ",
+        contenido: `Mi amor, respirá un poquito y leé esto despacio.
+
+No sé qué estará pasando por tu cabeza ahora mismo, cuántas cosas tendrás pendientes o cuánto tiempo llevás sintiendo que tenés que poder con todo.
+
+Pero quiero pedirte que pares un momento.
+
+No tenés que solucionar todos tus problemas hoy. No tenés que encontrar respuestas para todo, cumplir con todas las expectativas ni demostrar constantemente que sos capaz de soportar cualquier cosa.
+
+Sos una persona, Guille. También te cansás, también necesitás descansar y también necesitás que alguien te pregunte cómo estás y que realmente quiera escuchar la respuesta.
+
+No te admiro solamente cuando estás haciendo cosas, cuando conseguís algo o cuando estás siendo fuerte. También te admiro cuando seguís intentando y cuando decidís darte un respiro para continuar después.
+
+No quiero que te olvides de vos por intentar resolver todo lo demás.
+
+Vamos de a poquito, mi amor. Un día a la vez, un problema a la vez.
+
+Estoy orgullosa de vos, incluso en los momentos en los que sentís que no estás avanzando.
+
+Te amo muchísimo.`
+      },
+      {
+        titulo: "Cuando tengas miedo del futuro ",
+        contenido: `Mi amor:
+
+No tenemos que tener toda nuestra vida planeada ahora. No necesitamos saber exactamente cómo van a suceder las cosas ni tener todas las respuestas para poder seguir adelante.
+
+Tenemos muchísimas cosas por aprender, experiencias por vivir, metas por cumplir y sueños que todavía ni siquiera imaginamos.
+
+Sé que a veces el futuro puede dar miedo. Hay responsabilidades, decisiones, cambios y situaciones que no podemos controlar. Pero quiero que sepas que no tenés que enfrentarte a todo pensando que tenés que ser perfecto.
+
+Quiero verte crecer, cumplir tus sueños, dedicarte a lo que te gusta y convertirte en esa persona que tanto querés ser. Quiero estar para aplaudir tus logros, acompañarte en tus comienzos y recordarte lo capaz que sos cuando las cosas se pongan difíciles.
+
+También quiero que podamos construir nuestros propios sueños juntos.
+
+Me imagino muchísimas cosas con vos: días simples, viajes, proyectos, una casa, una familia y todas esas pequeñas experiencias que hacen que una vida compartida sea especial.
+
+No sé exactamente cómo será nuestro camino, pero sí sé que hoy tengo muchísimas ganas de recorrerlo a tu lado.
+
+Te amo, Guille. Todavía nos quedan muchísimas cosas lindas por vivir.`
+      }
+    ];
+
+    const contenedor = document.getElementById('cartas');
+    const modal = document.getElementById('modal');
+    const cerrar = document.getElementById('cerrar');
+    const modalTitulo = document.getElementById('modal-titulo');
+    const modalTexto = document.getElementById('modal-texto');
+    const modalNumero = document.getElementById('modal-numero');
+    const contador = document.getElementById('contador');
+    const barra = document.getElementById('barra');
+    const cupon = document.getElementById('modal-cupon');
+    let elementoAnterior = null;
+
+    const clave = index => `cartitas_guille_v1_${index}`;
+    const leidas = () => cartas.reduce((total, _, i) => total + (localStorage.getItem(clave(i)) === 'true' ? 1 : 0), 0);
+
+    function actualizarContador() {
+      const total = leidas();
+      contador.textContent = `${total} de ${cartas.length} abiertas`;
+      barra.style.width = `${(total / cartas.length) * 100}%`;
+    }
+
+    function lanzarCorazones(cantidad = 7) {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const simbolos = ['♡', '♥', '✦'];
+      for (let i = 0; i < cantidad; i++) {
+        const el = document.createElement('span');
+        el.className = 'corazon';
+        el.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
+        el.style.left = `${10 + Math.random() * 80}vw`;
+        el.style.top = `${55 + Math.random() * 25}vh`;
+        el.style.color = Math.random() > .5 ? '#e7aeb8' : '#d8b47b';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 2100);
+      }
+    }
+
+    function abrirCarta(carta, index, boton) {
+      elementoAnterior = boton;
+      modalNumero.textContent = `Carta ${String(index + 1).padStart(2, '0')} · un mensaje para vos`;
+      modalTitulo.textContent = carta.titulo;
+      modalTexto.textContent = carta.contenido;
+      cupon.hidden = true;
+      modal.classList.add('activo');
+      document.body.style.overflow = 'hidden';
+      cerrar.focus();
+
+      localStorage.setItem(clave(index), 'true');
+      boton.classList.add('leida');
+      boton.querySelector('.lacre').textContent = '✓';
+      boton.querySelector('.estado').textContent = 'Ya la abriste ✨';
+      actualizarContador();
+      lanzarCorazones();
+    }
+
+    cartas.forEach((carta, index) => {
+      const boton = document.createElement('button');
+      boton.type = 'button';
+      boton.className = 'sobre';
+      boton.setAttribute('aria-label', `${carta.titulo}. Abrir carta`);
+      const yaLeida = localStorage.getItem(clave(index)) === 'true';
+      if (yaLeida) boton.classList.add('leida');
+
+      const lacre = document.createElement('span');
+      lacre.className = 'lacre';
+      lacre.setAttribute('aria-hidden', 'true');
+      lacre.textContent = yaLeida ? '✓' : '♥';
+
+      const numero = document.createElement('span');
+      numero.className = 'numero';
+      numero.textContent = `Carta ${String(index + 1).padStart(2, '0')}`;
+
+      const titulo = document.createElement('span');
+      titulo.className = 'titulo-sobre';
+      titulo.textContent = carta.titulo;
+
+      const estado = document.createElement('span');
+      estado.className = 'estado';
+      estado.textContent = yaLeida ? 'Ya la abriste ✨' : 'Tocá para abrir';
+
+      boton.append(lacre, numero, titulo, estado);
+      boton.addEventListener('click', () => abrirCarta(carta, index, boton));
+      contenedor.appendChild(boton);
+    });
+
+    function cerrarCarta() {
+      modal.classList.remove('activo');
+      document.body.style.overflow = '';
+      if (elementoAnterior) elementoAnterior.focus();
+    }
+
+    document.getElementById('entrar').addEventListener('click', () => {
+      document.getElementById('bienvenida').classList.add('oculta');
+      lanzarCorazones(12);
+    });
+    cerrar.addEventListener('click', cerrarCarta);
+    modal.addEventListener('click', event => { if (event.target === modal) cerrarCarta(); });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && modal.classList.contains('activo')) cerrarCarta();
+    });
+
+    actualizarContador();
+
+    // Fondo de pequeñas luces: sutil para que las cartas sigan siendo protagonistas.
+    const canvas = document.getElementById('particulas');
+    const ctx = canvas.getContext('2d');
+    let puntos = [];
+    let animacionId;
+
+    function prepararCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(window.innerWidth * dpr);
+      canvas.height = Math.floor(window.innerHeight * dpr);
+      canvas.style.width = `${window.innerWidth}px`;
+      canvas.style.height = `${window.innerHeight}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      puntos = Array.from({ length: Math.min(65, Math.floor(window.innerWidth / 16)) }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        radio: Math.random() * 1.4 + .35,
+        opacidad: Math.random() * .55 + .15,
+        cambio: (Math.random() * .006 + .002) * (Math.random() > .5 ? 1 : -1)
+      }));
+    }
+
+    function animar() {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      puntos.forEach(p => {
+        p.opacidad += p.cambio;
+        if (p.opacidad > .8 || p.opacidad < .12) p.cambio *= -1;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radio, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(231,174,184,${p.opacidad})`;
+        ctx.fill();
+      });
+      animacionId = requestAnimationFrame(animar);
+    }
+
+    prepararCanvas();
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) animar();
+    window.addEventListener('resize', () => {
+      cancelAnimationFrame(animacionId);
+      prepararCanvas();
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) animar();
+    });
+  </script>
+</body>
+</html>
